@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Portfolio Data — Aditya Mahore (adityacore20)
+   ========================================================================== */
+
+window.PORTFOLIO_DATA = {
+  profile: {
+    name: "Aditya Mahore",
+    handle: "adityacore20",
+    github: "https://github.com/adityacore20",
+    email: "adityamahore709@gmail.com",
+    linkedin: "https://www.linkedin.com/in/aditya-mahore-671089329/",
+  },
+
+  projects: [
+    {
+      id: "space_invader",
+      title: "Space-Invader",
+      subtitle: "Endless Arcade Shooter",
+      category: "games",
+      status: "Completed",
+      statusType: "done",
+      date: "Jan – Sep 2026",
+      lang: "C++ · Raylib",
+      playable: "invader",
+      github: "https://github.com/adityacore20/Space-Invader",
+      tags: ["C++", "Raylib", "Audio"],
+      summary:
+        "Space Invaders clone with custom sprites, sound effects, destructible bunkers, mystery ship bonuses, speeding waves, and saved high scores.",
+      highlights: [
+        "Modular classes: Game, Spaceship, Alien, Laser, MysteryShip, Obstacle, Block.",
+        "Uses your exact sprites, monogram font, .ogg audio, and 57200 high score here.",
+      ],
+      sourcePath: "learning/SI/src/README.md",
+      code: `make && ./app\n// Endless alien waves + arched bunkers + mystery ship`,
+    },
+    {
+      id: "multiplayer_pong",
+      title: "Multiplayer-Game",
+      subtitle: "Server-Authoritative TCP Pong",
+      category: "games",
+      status: "Completed",
+      statusType: "done",
+      date: "Feb – Sep 2026",
+      lang: "C++ · Raylib · TCP",
+      playable: "pong",
+      github: "https://github.com/adityacore20/Multiplayer-Game",
+      tags: ["C++", "Raylib", "Sockets"],
+      summary:
+        "Real-time 2-player Pong over raw TCP sockets. The server owns physics, collisions, and scoring while the client sends input and renders state.",
+      highlights: [
+        "Clean client/server split with shared common.hpp constants (1280×800, first to 5).",
+        "Click the live Pong screen to play with the exact paddle/ball physics.",
+      ],
+      sourcePath: "learning/multiplayergame/README.md",
+      code: `make\n./server   // W/S left paddle (authoritative)\n./client   // Up/Down right paddle`,
+    },
+    {
+      id: "adventure_game",
+      title: "Adventure-Game",
+      subtitle: "2D Tile Adventure (WASD + HJKL)",
+      category: "games",
+      status: "Completed",
+      statusType: "done",
+      date: "Nov 2025 – Sep 2026",
+      lang: "Java · Swing",
+      playable: "adventure",
+      github: "https://github.com/adityacore20/Adventure-Game",
+      tags: ["Java", "Swing", "2D"],
+      summary:
+        "Retro top-down tile world: explore, collect keys, unlock doors, grab speed boots, and find the treasure — playable with WASD or Vim HJKL.",
+      highlights: [
+        "Uses your real 50×50 world map, animated character sprites, tiles, objects, and .wav sounds.",
+        "Dual controls supporting both WASD and Vim HJKL.",
+      ],
+      sourcePath: "learning/MyGame/2DGame/src/main/Main.java",
+      code: `GamePanel gamePanel = new GamePanel();\nwindow.add(gamePanel);\ngamePanel.setupGame();\ngamePanel.startGameThread();`,
+    },
+    {
+      id: "dungeon_escape",
+      title: "dungeon_escape",
+      subtitle: "Raw-Terminal Dungeon Game",
+      category: "games",
+      status: "Completed",
+      statusType: "done",
+      date: "Dec 2026",
+      lang: "C++ · termios",
+      playable: "dungeon",
+      github: null,
+      tags: ["C++", "termios", "TUI"],
+      summary:
+        "Terminal dungeon game with single-key raw input, 24-bit ANSI colors, 3 handcrafted levels, dice-roll traps, keys, lives, and locked doors.",
+      highlights: [
+        "Exact 3 levels, RGB palette, and 1d6 trap roll (<= 4 hurts, 5–6 jams) from dungeon_tui.cpp.",
+        "RAII TerminalMode wrapper restores terminal state cleanly on exit.",
+      ],
+      sourcePath: "learning/dungeon_escape/dungeon_tui.cpp",
+      code: `raw.c_lflag &= ~(ICANON | ECHO);\ntcsetattr(STDIN_FILENO, TCSAFLUSH, &raw);\ncout << "\\033[?1049h\\033[?25l" << flush;`,
+    },
+    {
+      id: "mchip8",
+      title: "mchip8",
+      subtitle: "CHIP-8 Emulator",
+      category: "core",
+      status: "Completed",
+      statusType: "done",
+      date: "May – Jun 2026",
+      lang: "C++ · SDL2",
+      playable: null,
+      vmDemo: "chip8",
+      github: "https://github.com/adityacore20/mchip8",
+      tags: ["C++", "SDL2", "Emulation"],
+      summary:
+        "4KB RAM, 16 registers (V0–VF), 16-level stack, 60Hz timers, 64×32 display, and 16-key hex keypad running all 6 real .ch8 ROMs right in the browser.",
+      highlights: [
+        "Full 35-opcode CHIP-8 interpreter matching learning/Mchip8VM/src/chip8.cpp.",
+        "Includes Pong, Tank, Airplane, Cave, Puzzle, and Spacefighters .ch8 ROMs + custom .ch8 file loader.",
+        "Built-in Fontset, Sprite Loop, and Hex Keypad Draw demos with live register/opcode stepping.",
+      ],
+      sourcePath: "learning/Mchip8VM/src/chip8.h",
+      code: `struct Chip8 {\n    uint8_t memory[4096]{}, V[16]{}, keypad[16]{};\n    uint16_t I{}, PC{}, stack[16]{};\n    uint8_t SP{}, delayTimer{}, soundTimer{};\n    uint32_t display[64 * 32]{};\n};`,
+    },
+    {
+      id: "m_rasterizer",
+      title: "m_rasterizer",
+      subtitle: "Core 3D Software Rasterizer",
+      category: "core",
+      status: "In Progress",
+      statusType: "wip",
+      date: "Aug – Oct 2026",
+      lang: "C++ · SDL2",
+      playable: null,
+      github: "https://github.com/adityacore20/m_rasterizer",
+      tags: ["C++", "SDL2", "3D Math"],
+      summary:
+        "Work-in-progress CPU rasterizer: Framebuffer, SDL2 Window, math library, partial Mesh/Texture helpers, and header interfaces for shaders and clipping are written.",
+      highlights: [
+        "Implemented: Framebuffer (color + z-buffer, lines, circles), SDL2 Window, Mat4/Vec math, partial Mesh & Texture (P3 PPM).",
+        "Headers defined (implementation next): rasterizer.cpp (clipping/edge-fn loop), shader.cpp (Flat/Phong/Toon/Normal/UV/Depth/Texture), and Mesh::loadOBJ.",
+        "Scope: static .obj meshes + procedural transform animation (not skeletal .fbx/.gltf uploads yet).",
+      ],
+      sourcePath: "learning/Rasterizer/include/rasterizer.h",
+      code: `struct RenderState {\n    bool depthTest = true, depthWrite = true;\n    bool backCull = true, clip = true;\n    bool perspCorrect = true, wireframe = false;\n};`,
+    },
+    {
+      id: "asm_calculator",
+      title: "asm_calculator",
+      subtitle: "Linux Assembly Calculator",
+      category: "core",
+      status: "Linux VM",
+      statusType: "vm",
+      date: "Ubuntu VM",
+      lang: "Assembly · Linux",
+      playable: null,
+      github: "https://github.com/adityacore20/asm_calculator",
+      tags: ["Assembly", "Linux", "CLI"],
+      summary:
+        "A calculator written directly in assembly inside my Ubuntu ARM64 VirtualBox VM using registers and Linux syscalls.",
+      highlights: [
+        "Built and tested inside the Ubuntu ARM64 VM (SSH port 2222).",
+        "GitHub repo link ready — push your .asm source from the VM to publish it live.",
+      ],
+      sourcePath: "ubuntu-vm (powered off during audit)",
+      vmNote:
+        "Your Ubuntu VM was powered off during generation, so no code was invented. Paste your real .asm source into data.js (and push to github.com/adityacore20/asm_calculator) when you boot it.",
+      code: `; Paste your real Linux assembly calculator source here`,
+    },
+    {
+      id: "net_servers",
+      title: "Mach Server & TCP Echo",
+      subtitle: "System Telemetry & POSIX Sockets",
+      category: "net",
+      status: "Completed",
+      statusType: "done",
+      date: "Feb – Sep 2026",
+      lang: "C · C++ · Sockets",
+      playable: null,
+      github: "https://github.com/adityacore20/tcp_server_using_socket",
+      tags: ["C", "C++", "TCP"],
+      summary:
+        "A C HTTP server reporting live macOS CPU/RAM via Mach kernel APIs, paired with a minimal C++ POSIX TCP echo server on port 54000.",
+      highlights: [
+        "server.c queries HOST_CPU_LOAD_INFO & MACH_TASK_BASIC_INFO on port 8080.",
+        "tcp_server_using_socket handles nc clients cleanly on port 54000.",
+      ],
+      sourcePath: "learning/SERVER/server.c",
+      code: `host_statistics(mach_host_self(), HOST_CPU_LOAD_INFO,\n                (host_info_t)&cpuinfo, &count);`,
+    },
+  ],
+
+  skills: [
+    {
+      title: "Languages",
+      items: ["C++", "C", "Java", "Assembly", "Python", "SQL"],
+    },
+    {
+      title: "Graphics & Games",
+      items: ["SDL2", "Raylib", "Java Swing", "3D Math", "Shaders", "Software Rendering"],
+    },
+    {
+      title: "Low-Level & RE",
+      items: ["Emulation", "POSIX Sockets", "Linux", "LLDB", "GDB", "Rizin"],
+    },
+    {
+      title: "Workflow",
+      items: ["Neovim", "tmux", "Zsh", "AeroSpace", "Git", "Make"],
+    },
+  ],
+};
